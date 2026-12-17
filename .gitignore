@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.local
+.DS_Store
+api/dist/
+web/dist/
+.azure/
+swa-cli.config.json.bak
+*.tsbuildinfo
+api/local.settings.json

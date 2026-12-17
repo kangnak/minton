@@ -1,0 +1,27 @@
+{
+  "name": "minton-api",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/src/functions/*.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "prestart": "npm run build",
+    "start": "func start",
+    "test": "node --test dist/test/matchmaking.test.js dist/test/allowlist.test.js",
+    "pretest": "tsc",
+    "seed": "node scripts/seed.mjs",
+    "test:integration": "npm run build && node --test dist/test/integration.test.js"
+  },
+  "dependencies": {
+    "@azure/cosmos": "^4.2.0",
+    "@azure/functions": "^4.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

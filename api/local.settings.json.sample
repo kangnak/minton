@@ -1,0 +1,23 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+
+    "COSMOS_CONNECTION_STRING": "AccountEndpoint=http://localhost:8081/;AccountKey=C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==",
+    "COSMOS_DATABASE": "minton",
+
+    "_comment_allowlist": "Always-administrator accounts. Qualify with a provider (github:octocat, aad:you@club.com) or use a bare email to match it on any provider.",
+    "ALLOWED_USERS": "aad:you@example.com",
+
+    "_comment_providers": "Sign-in options to offer. Google is a Standard-plan custom provider — add it only after running 'npm run google:enable'.",
+    "AUTH_PROVIDERS": "aad,github",
+
+    "_comment_public_read": "Set to true to let anyone with the link read club data without signing in.",
+    "PUBLIC_READ": "false",
+
+    "_comment_google": "Only used when Google sign-in is enabled.",
+    "GOOGLE_CLIENT_ID": "",
+    "GOOGLE_CLIENT_SECRET": ""
+  }
+}

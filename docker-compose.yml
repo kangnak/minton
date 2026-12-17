@@ -1,0 +1,46 @@
+# Local Azure stack for Minton.
+#
+#   docker compose up -d      (or: podman compose up -d)
+#
+# Brings up the two Azure services the app depends on:
+#   - Cosmos DB emulator (vnext-preview; has a native arm64 build)
+#   - Azurite, the Azure Storage emulator the Functions host needs for its
+#     own bookkeeping
+#
+# The third piece — the Static Web Apps emulator, which supplies the /.auth
+# endpoints and the /api proxy — runs on the host via `npm run dev`.
+services:
+  cosmos:
+    image: mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-preview
+    container_name: minton-cosmos
+    ports:
+      - '8081:8081'   # gateway
+      - '1234:1234'   # data explorer
+    environment:
+      # Plain HTTP avoids importing the emulator's self-signed certificate.
+      # Local only — never do this against a real account.
+      PROTOCOL: http
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://localhost:8081/']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - cosmos-data:/data
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    container_name: minton-azurite
+    command: >
+      azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0
+      --location /data --skipApiVersionCheck
+    ports:
+      - '10000:10000'  # blob
+      - '10001:10001'  # queue
+      - '10002:10002'  # table
+    volumes:
+      - azurite-data:/data
+
+volumes:
+  cosmos-data:
+  azurite-data:

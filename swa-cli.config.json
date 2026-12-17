@@ -1,0 +1,15 @@
+{
+  "$schema": "https://aka.ms/azure/static-web-apps-cli/schema",
+  "configurations": {
+    "minton": {
+      "appLocation": "web",
+      "apiLocation": "api",
+      "outputLocation": "dist",
+      "appDevserverUrl": "http://localhost:5173",
+      "apiLanguage": "node",
+      "apiVersion": "20",
+      "run": "npm run dev --prefix web",
+      "apiDevserverUrl": "http://localhost:7071"
+    }
+  }
+}
