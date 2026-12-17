@@ -20,6 +20,13 @@ interface Draft {
   note: string;
 }
 
+/** Renders ["Microsoft", "Google"] as "Microsoft and Google". */
+function joinLabels(list: Provider[]): string {
+  const labels = list.map((p) => PROVIDER_LABEL[p]);
+  if (labels.length <= 1) return labels.join('');
+  return `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]}`;
+}
+
 /** Microsoft and Google entries must look like an email; GitHub takes a username. */
 function identifierValid(draft: Draft): boolean {
   const value = draft.identifier.trim();
@@ -85,6 +92,12 @@ export default function Members() {
   const list = members.data?.members ?? [];
   const admins = list.filter((m) => m.role === 'admin').length;
 
+  // Only describe the providers this deployment actually offers.
+  const byIdentifier = {
+    email: providers.filter((p) => PROVIDER_IDENTIFIER[p] === 'email'),
+    username: providers.filter((p) => PROVIDER_IDENTIFIER[p] === 'username'),
+  };
+
   return (
     <>
       <div className="page-head">
@@ -103,11 +116,18 @@ export default function Members() {
       <ErrorNote error={members.error ?? changeRole.error ?? remove.error} />
 
       <div className="alert info">
-        Invitations are per sign-in provider: <strong>{PROVIDER_LABEL.aad}</strong> and{' '}
-        <strong>{PROVIDER_LABEL.google}</strong> accounts are identified by email address,{' '}
-        <strong>{PROVIDER_LABEL.github}</strong> accounts by username. Anyone not on this list is
-        told to ask an organizer and never sees club data. Adding or removing someone takes effect
-        immediately.
+        Invitations are per sign-in provider:{' '}
+        {byIdentifier.email.length ? (
+          <>
+            {joinLabels(byIdentifier.email)} accounts are identified by email address
+            {byIdentifier.username.length ? ', ' : '. '}
+          </>
+        ) : null}
+        {byIdentifier.username.length ? (
+          <>{joinLabels(byIdentifier.username)} accounts by username. </>
+        ) : null}
+        Anyone not on this list is told to ask an organizer and never sees club data. Adding or
+        removing someone takes effect immediately.
       </div>
 
       <div className="card">

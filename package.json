@@ -9,7 +9,7 @@
     "stack:down": "./scripts/local-stack.sh down",
     "stack:status": "./scripts/local-stack.sh status",
     "seed": "npm run seed --prefix api",
-    "dev": "swa start",
+    "dev": "npm --prefix api run build && swa start",
     "build": "npm --prefix web run build && npm --prefix api run build",
     "lint": "npm --prefix web run lint",
     "test": "npm --prefix api test",

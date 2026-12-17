@@ -8,8 +8,7 @@
       "appDevserverUrl": "http://localhost:5173",
       "apiLanguage": "node",
       "apiVersion": "20",
-      "run": "npm run dev --prefix web",
-      "apiDevserverUrl": "http://localhost:7071"
+      "run": "npm run dev"
     }
   }
 }

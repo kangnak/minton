@@ -206,12 +206,30 @@ The whole stack runs on your machine — no Azure subscription needed.
 | Functions host | Azure Functions Core Tools on the host |
 
 Install the Azure Functions Core Tools once — the SWA CLI shells out to `func`
-to run the API, and the npm distribution of it is currently broken on Node 18
-and 20, so use Homebrew:
+to run the API. The npm distribution is broken on Node 18 and 20, so use
+Homebrew:
 
 ```bash
-brew tap azure/functions && brew install azure-functions-core-tools@4
+brew tap azure/functions
+brew trust azure/functions          # Homebrew now requires trusting third-party taps
+brew install azure-functions-core-tools@4
 ```
+
+If you would rather not grant a tap blanket trust, grab Microsoft's release
+binary instead and keep it project-local — `.tools/` is gitignored:
+
+```bash
+V=4.17.0
+gh release download "$V" --repo Azure/azure-functions-core-tools \
+  --pattern "Azure.Functions.Cli.osx-arm64.$V.zip" --dir /tmp
+unzip -q /tmp/Azure.Functions.Cli.osx-arm64.$V.zip -d .tools/func-cli
+chmod +x .tools/func-cli/func
+xattr -dr com.apple.quarantine .tools/func-cli    # clear the macOS download quarantine
+export PATH="$PWD/.tools/func-cli:$PATH"
+```
+
+Each release publishes a `.zip.sha2` alongside it — a **SHA-256** digest,
+despite the name. Verify with `shasum -a 256` before unzipping.
 
 Then:
 

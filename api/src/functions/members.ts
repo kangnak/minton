@@ -58,7 +58,18 @@ export const list = handler(async (request: HttpRequest): Promise<HttpResponseIn
     });
 
   return json(200, {
-    members: [...bootstrap, ...stored.map((m) => ({ ...m, readOnly: false }))],
+    members: [
+      ...bootstrap,
+      ...stored.map((m) => ({
+        ...m,
+        // Rows written before invitations were scoped to a provider have no
+        // provider/identifier. Fall back to the id so they stay visible and
+        // removable instead of rendering as a blank line.
+        provider: m.provider ?? null,
+        identifier: m.identifier ?? m.id,
+        readOnly: false,
+      })),
+    ],
     bootstrapCount: bootstrap.length,
   });
 });

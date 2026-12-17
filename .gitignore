@@ -11,3 +11,4 @@ web/dist/
 swa-cli.config.json.bak
 *.tsbuildinfo
 api/local.settings.json
+.tools/
